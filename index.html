@@ -3,14 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maria Viola</title>
-  <style>
-    body { font-family: Georgia, serif; max-width: 600px; margin: 60px auto; padding: 0 20px; }
-    h1 { color: darkgreen; }
-  </style>
+  <title>Sancta Materiae</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Tells the browser where to find three.js, the 3D library -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
-  <h1>Maria Viola</h1>
-  <p>Essays, poems, jewellery and crochet.</p>
+  <!-- The 3D head is drawn in here by script.js -->
+  <main id="stage" role="img" aria-label="A grey mannequin head that turns to follow the pointer. SANCTA is tattooed on its right cheek and MATERIAE on its left cheek."></main>
+  <p id="message" hidden>The 3D head could not load. Please check your connection, or try another browser.</p>
+  <script type="module" src="script.js"></script>
 </body>
 </html>

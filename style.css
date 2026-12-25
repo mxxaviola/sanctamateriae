@@ -1,0 +1,33 @@
+/* The page is one full-screen stage for the head */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #cfcfcd;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, #e6e6e4 0%, #cfcfcd 45%, #a3a3a1 100%);
+  touch-action: none; /* lets a finger turn the head on phones */
+}
+
+#stage canvas {
+  display: block;
+}
+
+#message {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: 3em;
+  padding: 0 20px;
+  text-align: center;
+  font: 18px/1.5 Georgia, serif;
+  color: #222;
+}
+
+#message[hidden] {
+  display: none;
+}
