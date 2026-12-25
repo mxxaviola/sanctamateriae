@@ -43,7 +43,7 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 100);
+const camera = new THREE.PerspectiveCamera(24, 1, 4, 60);
 
 const room = new THREE.PMREMGenerator(renderer);
 scene.environment = room.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -102,6 +102,19 @@ function addTattoo(mesh, { text, side, width }) {
 
   const size = new THREE.Vector3(width, width * ratio, 0.45);
   const shape = new DecalGeometry(mesh, hit.point, facing.rotation, size);
+
+  // Lift the ink a hair above the skin, so the skin never covers it
+  const points = shape.attributes.position;
+  const normals = shape.attributes.normal;
+  for (let i = 0; i < points.count; i++) {
+    points.setXYZ(
+      i,
+      points.getX(i) + normals.getX(i) * 0.006,
+      points.getY(i) + normals.getY(i) * 0.006,
+      points.getZ(i) + normals.getZ(i) * 0.006
+    );
+  }
+
   const ink = new THREE.MeshStandardMaterial({
     color: INK_COLOR,
     alphaMap: texture,
@@ -111,6 +124,7 @@ function addTattoo(mesh, { text, side, width }) {
     depthWrite: false,
     polygonOffset: true,
     polygonOffsetFactor: -4,
+    polygonOffsetUnits: -4,
   });
   const tattoo = new THREE.Mesh(shape, ink);
   tattoo.receiveShadow = true;
